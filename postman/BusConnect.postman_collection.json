@@ -1,0 +1,150 @@
+{
+  "info": {
+    "name": "BusConnect API Collection (Local Gateway)",
+    "description": "End-to-end API testing collection routed through Spring Cloud API Gateway (http://localhost:8080/api).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "1. Auth Service",
+      "item": [
+        {
+          "name": "Login (Passenger)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "const json = pm.response.json();",
+                "if (json.accessToken) pm.environment.set('accessToken', json.accessToken);",
+                "if (json.refreshToken) pm.environment.set('refreshToken', json.refreshToken);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"passenger@busconnect.local\",\n  \"password\": \"Passenger@123\"\n}" }
+          }
+        },
+        {
+          "name": "Login (Admin)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "const json = pm.response.json();",
+                "if (json.accessToken) pm.environment.set('accessToken', json.accessToken);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@busconnect.local\",\n  \"password\": \"Admin@123\"\n}" }
+          }
+        },
+        {
+          "name": "Register New Passenger",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"Rohan Verma\",\n  \"email\": \"rohan@busconnect.local\",\n  \"phone\": \"9876543210\",\n  \"password\": \"Rohan@123\",\n  \"role\": \"PASSENGER\"\n}" }
+          }
+        },
+        {
+          "name": "Get Current User (/me)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        }
+      ]
+    },
+    {
+      "name": "2. User Service",
+      "item": [
+        { "name": "Get My Profile", "request": { "method": "GET", "url": "{{baseUrl}}/users/me" } },
+        {
+          "name": "Add Saved Passenger",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/users/me/passengers",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"Ananya Rao\",\n  \"age\": 26,\n  \"gender\": \"FEMALE\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Bus Service",
+      "item": [
+        { "name": "List Cities", "request": { "method": "GET", "url": "{{baseUrl}}/buses/cities" } },
+        { "name": "Search Schedules (HYD -> BLR)", "request": { "method": "GET", "url": "{{baseUrl}}/schedules/search?source=Hyderabad&destination=Bengaluru" } },
+        { "name": "Get Schedule Seats", "request": { "method": "GET", "url": "{{baseUrl}}/schedules/{{scheduleId}}/seats" } },
+        { "name": "List Routes", "request": { "method": "GET", "url": "{{baseUrl}}/routes" } }
+      ]
+    },
+    {
+      "name": "4. Booking Service",
+      "item": [
+        {
+          "name": "Create Booking",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "const json = pm.response.json();",
+                "if (json.id) pm.environment.set('bookingId', json.id);",
+                "if (json.pnr) pm.environment.set('pnr', json.pnr);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/bookings",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"scheduleId\": 1,\n  \"boardingPoint\": \"Ameerpet\",\n  \"droppingPoint\": \"Majestic\",\n  \"passengers\": [\n    { \"seatNumber\": \"L1\", \"fullName\": \"Priya Sharma\", \"age\": 24, \"gender\": \"FEMALE\" }\n  ]\n}" }
+          }
+        },
+        { "name": "My Bookings", "request": { "method": "GET", "url": "{{baseUrl}}/bookings/my" } },
+        { "name": "Lookup By PNR", "request": { "method": "GET", "url": "{{baseUrl}}/bookings/pnr/{{pnr}}" } },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/cancel",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"reason\": \"Schedule conflict\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Payment Service",
+      "item": [
+        {
+          "name": "Process Simulated Payment (UPI)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/payments/process",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"bookingId\": 1,\n  \"pnr\": \"{{pnr}}\",\n  \"amount\": 1312.50,\n  \"paymentMethod\": \"UPI\",\n  \"simulateFailure\": false\n}" }
+          }
+        },
+        { "name": "My Payments", "request": { "method": "GET", "url": "{{baseUrl}}/payments/my" } }
+      ]
+    },
+    {
+      "name": "6. Notification Service",
+      "item": [
+        { "name": "My Notifications", "request": { "method": "GET", "url": "{{baseUrl}}/notifications/my" } },
+        { "name": "Unread Count", "request": { "method": "GET", "url": "{{baseUrl}}/notifications/my/unread-count" } },
+        { "name": "Mark All Read", "request": { "method": "PATCH", "url": "{{baseUrl}}/notifications/my/read-all" } }
+      ]
+    }
+  ]
+}

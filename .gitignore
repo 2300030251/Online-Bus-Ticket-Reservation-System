@@ -1,0 +1,48 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.local
+application-local.properties
+*.pem
+*.key
+
+# Java / Maven
+backend/target/
+backend/*/target/
+target/
+build/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+
+# Node / Vite / React
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+.vite/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local runtime logs / pids
+logs/
+*.pid
+kafka-logs/
+kraft-combined-logs/

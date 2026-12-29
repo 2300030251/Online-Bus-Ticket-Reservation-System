@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS payments (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    booking_id BIGINT NOT NULL UNIQUE,
+    pnr VARCHAR(32) NOT NULL,
+    user_email VARCHAR(160) NOT NULL,
+    transaction_ref VARCHAR(64) NOT NULL UNIQUE,
+    amount DECIMAL(10,2) NOT NULL,
+    currency VARCHAR(10) NOT NULL DEFAULT 'INR',
+    payment_method VARCHAR(30) NOT NULL DEFAULT 'UPI',
+    status VARCHAR(30) NOT NULL DEFAULT 'INITIATED',
+    gateway_note VARCHAR(255),
+    refund_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    refund_ref VARCHAR(64),
+    refunded_at TIMESTAMP NULL,
+    paid_at TIMESTAMP NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_payments_user (user_email),
+    INDEX idx_payments_pnr (pnr)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

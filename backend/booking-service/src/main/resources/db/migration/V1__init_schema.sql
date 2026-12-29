@@ -1,0 +1,43 @@
+CREATE TABLE IF NOT EXISTS bookings (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    pnr VARCHAR(32) NOT NULL UNIQUE,
+    user_id BIGINT,
+    user_email VARCHAR(160) NOT NULL,
+    schedule_id BIGINT NOT NULL,
+    bus_name VARCHAR(120),
+    bus_number VARCHAR(40),
+    operator_name VARCHAR(140),
+    source_city VARCHAR(80),
+    destination_city VARCHAR(80),
+    travel_date DATE,
+    departure_time TIME,
+    arrival_time TIME,
+    boarding_point VARCHAR(140),
+    dropping_point VARCHAR(140),
+    seat_numbers VARCHAR(255) NOT NULL,
+    seat_count INT NOT NULL,
+    base_fare DECIMAL(10,2) NOT NULL,
+    tax_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    total_amount DECIMAL(10,2) NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'PENDING_PAYMENT',
+    payment_status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
+    refund_status VARCHAR(30) NOT NULL DEFAULT 'NONE',
+    refund_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    cancellation_reason VARCHAR(255),
+    cancelled_at TIMESTAMP NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_bookings_user (user_email),
+    INDEX idx_bookings_pnr (pnr),
+    INDEX idx_bookings_schedule (schedule_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS booking_passengers (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    booking_id BIGINT NOT NULL,
+    seat_number VARCHAR(10) NOT NULL,
+    full_name VARCHAR(120) NOT NULL,
+    age INT NOT NULL,
+    gender VARCHAR(20) NOT NULL,
+    CONSTRAINT fk_bp_booking FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

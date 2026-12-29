@@ -1,0 +1,980 @@
+:root {
+  --bc-primary: #d84e55;
+  --bc-primary-dark: #b83240;
+  --bc-navy: #101a33;
+  --bc-navy-2: #182449;
+  --bc-navy-light: #1f335c;
+  --bc-accent: #f59e0b;
+  --bc-amber: #ffb020;
+  --bc-bg: #f6f7fb;
+  --bc-card: #ffffff;
+  --bc-text: #1e293b;
+  --bc-muted: #64748b;
+  --bc-border: #e2e8f0;
+  --bc-success: #16a34a;
+  --bc-radius: 16px;
+  --bc-shadow: 0 8px 30px rgba(16, 26, 51, 0.08);
+  --bc-shadow-hover: 0 16px 40px rgba(16, 26, 51, 0.14);
+}
+
+/* ==============================
+   Global Styles
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bc-bg);
+  color: var(--bc-text);
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* ==============================
+   Navbar
+================================= */
+
+.bc-navbar {
+  background: linear-gradient(90deg,
+      var(--bc-navy) 0%,
+      var(--bc-navy-light) 100%);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.16);
+}
+
+.bc-brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bc-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+/* ==============================
+   Hero Section
+================================= */
+
+.bc-hero {
+  position: relative;
+  background: linear-gradient(120deg, var(--bc-navy) 0%, var(--bc-navy-2) 55%, #2a1a4a 100%);
+  color: #fff;
+  padding: 96px 0 150px;
+  overflow: hidden;
+}
+
+.bc-hero-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 26px 26px, 90px 90px, 90px 90px;
+  pointer-events: none;
+}
+
+.bc-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(216, 78, 85, 0.15);
+  border: 1px solid rgba(216, 78, 85, 0.4);
+  color: #ffb4b8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.bc-hero-title {
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.bc-hero-accent {
+  background: linear-gradient(90deg, var(--bc-amber), #ff7a59);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bc-hero-sub {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.1rem;
+  max-width: 560px;
+}
+
+.bc-hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.bc-hero-stat {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  border-radius: var(--bc-radius);
+  padding: 20px;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.bc-hero-stat:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.bc-hero-stat-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--bc-amber);
+}
+
+.bc-hero-stat-label {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ==============================
+   Bus Search Card
+================================= */
+
+.bc-search-card {
+  background: #fff;
+  border-radius: var(--bc-radius);
+  box-shadow: var(--bc-shadow);
+  padding: 28px;
+  margin-top: -90px;
+  position: relative;
+  z-index: 5;
+  border: 1px solid rgba(16, 26, 51, 0.06);
+}
+
+.bc-search-card:focus-within {
+  box-shadow: var(--bc-shadow-hover);
+}
+
+.bc-field-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #6c757d;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.bc-input {
+  border-radius: 12px;
+  border: 1.5px solid #e3e6ee;
+}
+
+.bc-input:focus {
+  border-color: var(--bc-primary);
+  box-shadow: 0 0 0 0.2rem rgba(216, 78, 85, 0.12);
+}
+
+.bc-swap-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid #e3e6ee;
+  background: #f8f9fc;
+  color: var(--bc-primary);
+  transition: all 0.25s ease;
+}
+
+.bc-swap-btn:hover {
+  background: var(--bc-primary);
+  border-color: var(--bc-primary);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.bc-popular-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px dashed #e3e6ee;
+}
+
+.bc-route-chip {
+  border: 1px solid #e3e6ee;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  transition: all 0.2s ease;
+}
+
+.bc-route-chip:hover {
+  border-color: var(--bc-primary);
+  color: var(--bc-primary);
+  background: rgba(216, 78, 85, 0.06);
+  transform: translateY(-1px);
+}
+
+/* ==============================
+   Section Headers
+================================= */
+
+.bc-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.bc-section-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--bc-primary);
+  text-transform: uppercase;
+}
+
+.bc-section-title {
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.bc-pnr-strip {
+  background: linear-gradient(120deg, var(--bc-navy) 0%, var(--bc-navy-2) 100%);
+  border-radius: var(--bc-radius);
+  box-shadow: var(--bc-shadow);
+}
+
+.btn-bc-light {
+  background: #fff;
+  border-color: #fff;
+  color: var(--bc-navy);
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+.btn-bc-light:hover {
+  background: var(--bc-amber);
+  border-color: var(--bc-amber);
+  color: var(--bc-navy);
+}
+
+/* ==============================
+   Primary Buttons
+================================= */
+
+.btn-bc-primary {
+  background-color: var(--bc-primary);
+  border-color: var(--bc-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-bc-primary:hover,
+.btn-bc-primary:focus {
+  background-color: var(--bc-primary-dark);
+  border-color: var(--bc-primary-dark);
+  color: #fff;
+}
+
+.btn-bc-outline {
+  border-color: var(--bc-primary);
+  color: var(--bc-primary);
+  font-weight: 600;
+}
+
+.btn-bc-outline:hover {
+  background-color: var(--bc-primary);
+  color: #fff;
+}
+
+/* ==============================
+   Cards
+================================= */
+
+.bc-card {
+  background: var(--bc-card);
+  border: 1px solid var(--bc-border);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.bc-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+}
+
+/* ==============================
+   Dashboard Statistics
+================================= */
+
+.bc-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+/* ==============================
+   Interactive Seat Map
+================================= */
+
+.seat-deck {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+
+.seat-btn {
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  color: #1e293b;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.seat-btn.seater {
+  width: 52px;
+  height: 48px;
+}
+
+.seat-btn.sleeper {
+  width: 78px;
+  height: 44px;
+}
+
+.seat-btn:hover:not(:disabled):not(.selected) {
+  border-color: var(--bc-primary);
+  background: #fff1f2;
+}
+
+.seat-btn.selected {
+  background: var(--bc-primary);
+  border-color: var(--bc-primary-dark);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(216, 78, 85, 0.35);
+}
+
+.seat-btn.booked,
+.seat-btn.locked {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.seat-legend-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: inline-block;
+  border: 1.5px solid #cbd5e1;
+}
+
+/* ==============================
+   Vertical Bus Seat Layout (redBus-style)
+================================= */
+
+.rb-booking-page {
+  background: #f1f3f8;
+  min-height: calc(100vh - 68px);
+  padding-bottom: 84px;
+}
+
+.rb-top-bar {
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.9rem 0;
+  position: sticky;
+  top: 56px;
+  z-index: 20;
+}
+
+.rb-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e293b;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.rb-close-btn:hover {
+  background: #f1f5f9;
+  color: var(--bc-primary);
+}
+
+.rb-stepper {
+  gap: 0.5rem;
+}
+
+.rb-step-btn {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 0.5rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.rb-step-btn.active {
+  color: var(--bc-primary);
+  border-bottom-color: var(--bc-primary);
+}
+
+.rb-canvas-card,
+.rb-info-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+}
+
+.rb-decks-grid {
+  display: grid;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.rb-decks-grid.two-decks {
+  grid-template-columns: repeat(2, minmax(220px, 270px));
+}
+
+.rb-decks-grid.single-deck {
+  grid-template-columns: minmax(250px, 320px);
+}
+
+.rb-deck-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.rb-deck-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.5rem 0.75rem;
+}
+
+.rb-deck-shell {
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.25rem 1rem;
+}
+
+.rb-seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rb-seat-side {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.rb-aisle {
+  flex: 1;
+  min-width: 24px;
+}
+
+.rb-seat-tile {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+
+.rb-seat-tile:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.rb-seat-tile:disabled {
+  cursor: not-allowed;
+}
+
+.rb-seat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.1;
+}
+
+.rb-seat-label.selected {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.rb-seat-label.sold {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.rb-legend {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  display: inline-block;
+  border: 1.8px solid #16a34a;
+  background: #fff;
+}
+
+.rb-legend.selected {
+  background: #16a34a;
+  border-color: #15803d;
+}
+
+.rb-legend.sold {
+  background: #eef2f6;
+  border-color: #cbd5e1;
+}
+
+.rb-tabs {
+  display: flex;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 0.25rem;
+}
+
+.rb-tab-btn {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.rb-tab-btn.active {
+  color: var(--bc-primary);
+  border-bottom-color: var(--bc-primary);
+}
+
+.rb-refund-callout {
+  display: flex;
+  gap: 0.5rem;
+  background: #fff4ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 0.86rem;
+}
+
+.rb-policy-table th {
+  font-size: 0.8rem;
+  color: #475569;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.65rem;
+}
+
+.rb-policy-table td {
+  font-size: 0.85rem;
+  padding: 0.7rem 0.65rem;
+  vertical-align: middle;
+}
+
+.rb-point-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rb-point-item.active {
+  border-color: var(--bc-primary);
+  background: #fff1f2;
+}
+
+.rb-sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 0.85rem 0;
+  z-index: 30;
+}
+
+@media (max-width: 767px) {
+  .rb-decks-grid.two-decks {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==============================
+   Bus Ticket Design
+================================= */
+
+.ticket-shell {
+  border: 2px dashed #cbd5e1;
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.ticket-header {
+  background: linear-gradient(120deg,
+      var(--bc-navy) 0%,
+      var(--bc-primary) 100%);
+  color: #fff;
+}
+
+/* ==============================
+   BusConnect Professional Footer
+================================= */
+
+.bc-footer {
+  background: linear-gradient(135deg,
+      var(--bc-navy) 0%,
+      #101a30 100%);
+  color: #cbd5e1;
+  font-size: 14px;
+  border-top: 3px solid var(--bc-primary);
+}
+
+/* Footer Brand */
+
+.bc-footer .bc-brand-badge {
+  background: var(--bc-primary);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(216, 78, 85, 0.2);
+}
+
+.bc-footer h4 {
+  letter-spacing: 0.3px;
+}
+
+/* Footer Description */
+
+.bc-footer-description {
+  color: #a8b4c7;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 350px;
+  margin-bottom: 16px;
+}
+
+/* Footer Section Headings */
+
+.bc-footer-heading {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  position: relative;
+}
+
+.bc-footer-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 32px;
+  height: 3px;
+  background: var(--bc-primary);
+  border-radius: 4px;
+}
+
+/* Footer Navigation Links */
+
+.bc-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bc-footer-links li {
+  margin-bottom: 12px;
+  color: #a8b4c7;
+  line-height: 1.6;
+}
+
+.bc-footer-links a {
+  display: inline-block;
+  color: #a8b4c7;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.bc-footer-links a:hover {
+  color: #ff9298;
+  transform: translateX(4px);
+}
+
+.bc-footer-links a:focus-visible,
+.bc-bottom-links a:focus-visible {
+  outline: 2px solid #ff9298;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Footer Contact Icons */
+
+.bc-footer-links i {
+  color: #ff9298;
+  font-size: 15px;
+}
+
+/* Secure Booking Badge */
+
+.bc-secure-booking {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(22, 163, 74, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  color: #4ade80;
+  padding: 9px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Footer Horizontal Divider */
+
+.bc-footer-divider {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  opacity: 1;
+  margin: 30px 0 20px;
+}
+
+/* Copyright Section */
+
+.bc-copyright {
+  color: #a8b4c7;
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: 0.2px;
+}
+
+/* Bottom Footer Links */
+
+.bc-bottom-links {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.bc-bottom-links a {
+  color: #a8b4c7;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.bc-bottom-links a:hover {
+  color: #ff9298;
+}
+
+.bc-bottom-links span {
+  color: #64748b;
+}
+
+/* ==============================
+   Responsive Footer
+================================= */
+
+@media (max-width: 991px) {
+  .bc-footer-description {
+    max-width: 100%;
+  }
+
+  .bc-footer-heading {
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .bc-footer {
+    padding-top: 30px !important;
+    padding-bottom: 20px !important;
+  }
+
+  .bc-footer-heading {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .bc-footer-description {
+    max-width: 100%;
+    font-size: 13px;
+  }
+
+  .bc-footer-links li {
+    margin-bottom: 10px;
+  }
+
+  .bc-footer-divider {
+    margin: 24px 0 16px;
+  }
+
+  .bc-bottom-links {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .bc-copyright {
+    text-align: center;
+    font-size: 12px;
+  }
+}
+
+/* ==============================
+   Promotional Offer Cards
+================================= */
+
+.bc-offer-card {
+  border-radius: var(--bc-radius);
+  box-shadow: var(--bc-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.bc-offer-card::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -30%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.bc-offer-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--bc-shadow-hover);
+}
+
+.bc-offer-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.68rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+
+.bc-offer-code-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1.5px dashed rgba(255, 255, 255, 0.5);
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.bc-offer-code-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.letter-spacing-1 {
+  letter-spacing: 1px;
+}
+
+@media (max-width: 767px) {
+  .bc-hero {
+    padding: 64px 0 120px;
+  }
+
+  .bc-search-card {
+    margin-top: -70px;
+    padding: 20px;
+  }
+}
+
+/* ==============================
+   Reduced Motion Accessibility
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bc-card,
+  .seat-btn,
+  .bc-footer-links a,
+  .bc-bottom-links a {
+    transition: none;
+  }
+
+  .bc-card-hover:hover,
+  .bc-footer-links a:hover {
+    transform: none;
+  }
+}
+
+/* ==============================
+   Print Ticket Styles
+================================= */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .ticket-shell {
+    border: 1px solid #333;
+    box-shadow: none !important;
+  }
+}
