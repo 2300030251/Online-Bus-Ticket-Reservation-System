@@ -1,73 +1,260 @@
-# BusConnect — Online Bus Ticket Reservation System (Local Only)
+# 🚌 BusConnect – Online Bus Ticket Reservation System
 
-A complete **Java Full Stack Microservices** application built with **React JS (Vite + Bootstrap 5)**, **Spring Boot 3.4 / Java 21**, **MySQL 8**, **Spring Security + JWT**, **Netflix Eureka**, **Spring Cloud API Gateway**, **Apache Kafka (KRaft)**, **Flyway**, **Swagger/OpenAPI**, and **JUnit 5 + Mockito** — engineered to run **100% locally on Windows** for demonstration.
+**Connecting Cities, Connecting People.**
 
-> **No cloud deployment, no Docker app deployment, no Kubernetes, no CI/CD pipelines.** Everything runs directly on `localhost`.
+*Java Full Stack | Industrial Capstone Project | Wipro Internship*
 
-## Architecture Overview
-- **Frontend:** http://localhost:5173 (`React + Vite + Bootstrap 5 + React Router + Axios`)
-- **API Gateway:** http://localhost:8080 (`Spring Cloud Gateway`)
-- **Discovery Server:** http://localhost:8761 (`Netflix Eureka`)
-- **Auth Service:** http://localhost:8081 (`auth_db`)
-- **User Service:** http://localhost:8082 (`user_db`)
-- **Bus Service:** http://localhost:8083 (`bus_db`)
-- **Booking Service:** http://localhost:8084 (`booking_db`)
-- **Payment Service:** http://localhost:8085 (`payment_db`)
-- **Notification Service:** http://localhost:8086 (`notification_db`)
-- **Apache Kafka:** `localhost:9092` (KRaft mode)
-- **Swagger UI:** http://localhost:8080/swagger-ui.html
+---
 
-## Quick Start on Windows
-1. **Create the 6 MySQL databases** by executing [`database/init/01_create_databases.sql`](database/init/01_create_databases.sql) in **MySQL Workbench**.
-2. **Configure & start Apache Kafka** in KRaft mode — see [`docs/KAFKA_WINDOWS_SETUP.md`](docs/KAFKA_WINDOWS_SETUP.md) or run `.\scripts\start-kafka.ps1`.
-3. **Install frontend packages:**
-   ```powershell
-   cd frontend
-   npm install
-   ```
-4. **Launch all backend microservices + frontend:**
-   ```powershell
-   $env:MYSQL_PASSWORD = "YOUR_EXISTING_MYSQL_ROOT_PASSWORD"
-   .\scripts\start-all.ps1
-   ```
-5. Open **http://localhost:5173** and sign in with any demo account:
-   - **Passenger:** `passenger@busconnect.local` / `Passenger@123`
-   - **Operator:** `operator@busconnect.local` / `Operator@123`
-   - **Admin:** `admin@busconnect.local` / `Admin@123`
+## 🌐 Live Demo
 
-## Project Structure
-```
+- **Application:** Live demo link pending.
+- **Source Code:** [GitHub Repository](https://github.com/2300030251/Online-Bus-Ticket-Reservation-System)
+
+---
+
+## 📖 Project Overview
+
+BusConnect is an industry-oriented, full-stack online bus ticket reservation platform designed to simplify digital transportation services through a secure, modular and scalable microservices architecture.
+
+The platform enables passengers to search for buses, check seat availability, reserve tickets, complete simulated payments and manage their travel bookings. It also provides dedicated interfaces for bus operators and administrators to manage transportation operations.
+
+The application integrates modern frontend technologies, Spring Boot microservices, secure authentication, relational databases and event-driven communication to demonstrate practical enterprise software development.
+
+---
+
+## 🎯 Project Objectives
+
+- Digitize the bus ticket reservation process.
+- Provide an intuitive and responsive booking experience.
+- Manage bus schedules, routes and seat availability efficiently.
+- Implement secure authentication and role-based authorization.
+- Enable asynchronous communication between independent microservices.
+- Maintain reliable booking, payment and cancellation workflows.
+- Demonstrate enterprise Java Full Stack development practices.
+
+---
+
+## ✨ Key Features
+
+### Passenger Module
+- User registration and secure authentication
+- Bus search and availability checking
+- Interactive seat selection
+- Online ticket reservation
+- PNR-based booking identification
+- Simulated payment processing
+- Booking history
+- Ticket cancellation and refund management
+- User profile management
+- In-app notifications
+
+### Bus Operator Module
+- Bus fleet management
+- Route management
+- Trip scheduling
+- Seat configuration
+- Fare management
+- Passenger booking management
+- Operator dashboard
+
+### Administrator Module
+- User management
+- Operator management
+- Bus and route monitoring
+- Booking management
+- Payment and refund monitoring
+- Role-based administrative access
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+| --- | --- |
+| Frontend | React JS, Vite, HTML5, CSS3, Bootstrap 5 |
+| Backend | Java 21, Spring Boot 3.4 |
+| Architecture | Microservices Architecture |
+| Database | MySQL 8 |
+| ORM | Spring Data JPA, Hibernate |
+| Security | Spring Security, JWT, BCrypt, RBAC |
+| API Gateway | Spring Cloud Gateway |
+| Service Discovery | Netflix Eureka |
+| Event Streaming | Apache Kafka – KRaft |
+| Database Migration | Flyway |
+| API Documentation | Swagger/OpenAPI |
+| API Testing | Postman |
+| Unit Testing | JUnit 5, Mockito |
+| Build Tools | Maven, npm |
+| Version Control | Git, GitHub |
+
+---
+
+## 🏗️ System Architecture
+
+BusConnect follows a distributed microservices architecture in which independent services handle specific business responsibilities.
+
+The React frontend communicates with the backend through a centralized API Gateway. Netflix Eureka provides service discovery, while Apache Kafka supports asynchronous event-driven communication.
+
+Each business microservice maintains its own MySQL database, promoting modularity, service independence and separation of responsibilities.
+
+---
+
+## ⚙️ Microservices
+
+| Service | Responsibility |
+| --- | --- |
+| Discovery Server | Service registration and discovery |
+| API Gateway | Centralized API routing and request authentication |
+| Auth Service | Authentication, JWT and role management |
+| User Service | User profiles and account management |
+| Bus Service | Bus, route, schedule and seat management |
+| Booking Service | Ticket reservations, PNR and cancellations |
+| Payment Service | Simulated payments and refunds |
+| Notification Service | Event-driven user notifications |
+
+---
+
+## 🔄 Reservation Workflow
+
+1. Passenger registers and logs into the application.
+2. Passenger searches for available buses.
+3. The system retrieves relevant routes and schedules.
+4. Passenger selects a bus and available seats.
+5. Booking Service processes the reservation.
+6. Payment Service handles the simulated transaction.
+7. Kafka communicates payment and booking events.
+8. Booking confirmation and PNR are generated.
+9. Notification Service delivers the booking update.
+10. Passenger manages the reservation through the dashboard.
+
+---
+
+## 🔐 Security Implementation
+
+- Spring Security authentication
+- JWT-based authorization
+- BCrypt password hashing
+- Role-based access control
+- Protected REST API endpoints
+- Input validation
+- Centralized exception handling
+- Environment-based credential configuration
+
+---
+
+## 🗄️ Database Architecture
+
+The application follows a database-per-service architecture using six independent MySQL schemas.
+
+| Database | Purpose |
+| --- | --- |
+| `auth_db` | Authentication and authorization |
+| `user_db` | User and operator information |
+| `bus_db` | Bus, route and schedule information |
+| `booking_db` | Reservations and cancellations |
+| `payment_db` | Payment transactions and refunds |
+| `notification_db` | User notifications |
+
+Flyway is used to manage database schema migrations.
+
+---
+
+## 📡 Event-Driven Communication
+
+Apache Kafka enables asynchronous communication between business microservices.
+
+The event-driven architecture supports:
+- User registration events
+- Booking confirmation events
+- Payment processing events
+- Ticket cancellation events
+- Refund processing events
+- Notification events
+
+This approach promotes loose coupling between services and improves the maintainability of distributed business workflows.
+
+---
+
+## 📂 Project Structure
+
+```text
 BusConnect/
-├── frontend/                  # React + Vite + Bootstrap 5 UI (port 5173)
+├── frontend/
 ├── backend/
-│   ├── pom.xml                # Maven multi-module parent (Java 21)
-│   ├── discovery-server/      # Eureka Server (8761)
-│   ├── api-gateway/           # Spring Cloud Gateway + JWT Filter (8080)
-│   ├── auth-service/          # Auth, JWT, BCrypt, Kafka Producer (8081)
-│   ├── user-service/          # Profiles, Saved Passengers, Kafka Consumer (8082)
-│   ├── bus-service/           # Operators, Buses, Routes, Schedules, Seats (8083)
-│   ├── booking-service/       # Bookings, PNR, GST, Cancellation Refunds (8084)
-│   ├── payment-service/       # Simulated Payments & Auto Refunds (8085)
-│   └── notification-service/  # Kafka-Driven Notification Inbox (8086)
+│   ├── discovery-server/
+│   ├── api-gateway/
+│   ├── auth-service/
+│   ├── user-service/
+│   ├── bus-service/
+│   ├── booking-service/
+│   ├── payment-service/
+│   └── notification-service/
 ├── database/
-│   ├── init/                  # MySQL Workbench DB creation script
-│   └── seed/                  # Verification queries
-├── scripts/                   # PowerShell local runner scripts
-├── postman/                   # Postman collection + localhost environment
-├── docs/                      # Architecture, API Reference, Windows & Kafka Guides
+├── docs/
+├── postman/
+├── scripts/
 ├── .env.example
 ├── .gitignore
 ├── TASKS.md
 └── README.md
 ```
 
-## Documentation
-- [Windows Local Setup Guide](docs/WINDOWS_LOCAL_SETUP.md)
-- [Apache Kafka KRaft Windows Setup](docs/KAFKA_WINDOWS_SETUP.md)
+---
+
+## 🧪 Testing and Quality Assurance
+
+The project includes testing tools and resources for validating application functionality, REST APIs and business logic.
+
+- JUnit 5
+- Mockito
+- Postman API collections
+- Frontend build validation
+- Authentication and authorization testing
+- Booking workflow testing
+- Payment workflow testing
+- Database validation
+
+---
+
+## 📚 Project Documentation
+
+The repository contains technical documentation covering:
 - [System Architecture](docs/ARCHITECTURE.md)
 - [REST API Reference](docs/API_REFERENCE.md)
+- [Windows Local Setup Instructions](docs/WINDOWS_LOCAL_SETUP.md)
+- [Apache Kafka Configuration (KRaft Mode)](docs/KAFKA_WINDOWS_SETUP.md)
+- Database initialization and verification scripts (`database/`)
+- Postman API collection and environment (`postman/`)
 
-## Testing
-- **Backend unit tests:** `cd backend && mvn test` (or `.\scripts\test-backend.ps1`)
-- **Frontend build check:** `cd frontend && npm run build`
-- **Postman:** Import `postman/BusConnect.postman_collection.json` and `postman/BusConnect.local.postman_environment.json`.
+Detailed documentation is available in the `docs` directory.
+
+---
+
+## 🚀 Future Enhancements
+
+- Integration with real payment gateways
+- Live GPS-based bus tracking
+- Mobile application development
+- Dynamic fare management
+- Advanced reporting and analytics
+- Multilingual support
+- AI-based travel recommendations
+
+---
+
+## 🎓 Industrial Capstone Project
+
+BusConnect was developed as part of the **Wipro Java Full Stack Internship Capstone Project**, with an emphasis on practical software engineering, microservices architecture, secure application development, database management and event-driven systems.
+
+---
+
+## ⚠️ Disclaimer
+
+The application is developed for industrial training and demonstration purposes. Payment transactions are simulated, and no actual financial transactions are processed.
+
+---
+
+**BusConnect – Connecting Cities, Connecting People.**
+
+© 2026 BusConnect. All Rights Reserved.
